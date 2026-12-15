@@ -1,0 +1,114 @@
+{
+  "CLCA": {
+    "n": 494,
+    "mvi_known": 484,
+    "m0": 203,
+    "m1": 154,
+    "m2": 127,
+    "rec_status_known": 386,
+    "recurred": 169,
+    "disease_free_no_censor_date": 217,
+    "recurred_le24": 144,
+    "recurred_gt24": 25,
+    "er24_determinable_primary": 383,
+    "er24_events_primary": 144,
+    "er24_determinable_pessimistic": 376,
+    "er24_determinable_optimistic": 386,
+    "op_date_min": "2017-12-07",
+    "op_date_max": "2020-06-01",
+    "disease_free_min_admin_fu_m": 16.0,
+    "disease_free_n_admin_fu_ge24_pess": 207,
+    "admin_non_events_primary": 214,
+    "hbv_negative": 27
+  },
+  "CHCC-HBV": {
+    "n": 159,
+    "recurred": 80,
+    "deaths": 56,
+    "er24_determinable": 146,
+    "er24_events": 68,
+    "vi_pos": 37,
+    "flag_concordance_pct": {
+      "TP53": 100.0,
+      "CTNNB1": 100.0,
+      "AXIN1": 100.0,
+      "ARID1A": 100.0,
+      "RB1": 100.0,
+      "KEAP1": 100.0,
+      "TSC2": 100.0,
+      "ALB": 100.0,
+      "APOB": 100.0
+    },
+    "pdc_cases": 171
+  },
+  "TCGA-LIHC": {
+    "n_cbioportal": 372,
+    "excluded_non_hcc_histology": 3,
+    "n": 369,
+    "sequenced": 363,
+    "vi_known": 314,
+    "vi_none": 204,
+    "vi_micro": 93,
+    "vi_macro": 17,
+    "afp_known": 279,
+    "dfs_known": 318,
+    "recurred": 144,
+    "deaths": 131,
+    "er24_determinable": 204,
+    "er24_events": 121,
+    "eur": 171,
+    "eas": 162
+  },
+  "AMC-Korea": {
+    "n": 231,
+    "recurred": 98,
+    "deaths": 37,
+    "er24_determinable": 189,
+    "er24_events": 76,
+    "median_dfs_m": 23.5
+  },
+  "INSERM-France": {
+    "n": 243,
+    "vi_known": 236,
+    "vi_pos": 128,
+    "bclc_known": 234,
+    "afp_known": 224
+  },
+  "MERiC-Basel": {
+    "n": 114,
+    "samples": 122,
+    "deaths": 89,
+    "mvi_pos": 17,
+    "max_fu_m": 136.0
+  },
+  "MSK-HCC": {
+    "n": 289,
+    "os_known": 276,
+    "deaths": 165,
+    "deaths_missing_time": 5,
+    "curative": 94,
+    "curative_primary": 78,
+    "curative_nonprimary_specimens": 16,
+    "lvi_known": 82,
+    "lvi_pos": 52,
+    "primary_samples": 247,
+    "panels": {
+      "IMPACT468": 136,
+      "IMPACT410": 70,
+      "IMPACT505": 63,
+      "IMPACT341": 20
+    }
+  },
+  "competing_death_audit": {
+    "rule": "non-recurrence death counted only when OS and RFS times agree within 1.5 months",
+    "aligned_deaths": 57,
+    "unaligned_excluded": 1,
+    "unaligned_by_cohort": {
+      "AMC-Korea": 1
+    }
+  },
+  "total_patients": 1899,
+  "total_cbioportal_six": 1743,
+  "total_seven_registered": 1902,
+  "total_analysed_after_histology_exclusion": 1899
+}

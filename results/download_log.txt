@@ -1,0 +1,7 @@
+hcc_clca_2024 {'sequenced_list': 'hcc_clca_2024_sequenced', 'n_sequenced': 494, 'mutation_profile': 'hcc_clca_2024_mutations', 'mutation_rows': 1016, 'panels': ['None']}
+lihc_amc_prv {'sequenced_list': 'lihc_amc_prv_sequenced', 'n_sequenced': 231, 'mutation_profile': 'lihc_amc_prv_mutations', 'mutation_rows': 235, 'cna_profile': 'lihc_amc_prv_cna', 'cna_rows': 1386, 'n_cna_samples': 231, 'panels': ['None']}
+lihc_tcga_pan_can_atlas_2018 {'sequenced_list': 'lihc_tcga_pan_can_atlas_2018_sequenced', 'n_sequenced': 366, 'mutation_profile': 'lihc_tcga_pan_can_atlas_2018_mutations', 'mutation_rows': 514, 'cna_profile': 'lihc_tcga_pan_can_atlas_2018_gistic', 'cna_rows': 2202, 'n_cna_samples': 367, 'panels': ['None']}
+hcc_inserm_fr_2015 {'sequenced_list': 'hcc_inserm_fr_2015_sequenced', 'n_sequenced': 243, 'mutation_profile': 'hcc_inserm_fr_2015_mutations', 'mutation_rows': 483, 'panels': ['None']}
+hcc_meric_2021 {'sequenced_list': 'hcc_meric_2021_sequenced', 'n_sequenced': 122, 'mutation_profile': 'hcc_meric_2021_mutations', 'mutation_rows': 218, 'panels': ['None']}
+hcc_msk_2024 {'sequenced_list': 'hcc_msk_2024_sequenced', 'n_sequenced': 1370, 'mutation_profile': 'hcc_msk_2024_mutations', 'mutation_rows': 1696, 'cna_profile': 'hcc_msk_2024_cna', 'cna_rows': 8220, 'n_cna_samples': 1370, 'panels': ['IMPACT341', 'IMPACT410', 'IMPACT468', 'IMPACT505']}
+manifest files: 71
