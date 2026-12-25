@@ -1,0 +1,74 @@
+{
+  "code/01_download_full_genomics.py": {
+    "bytes": 7238,
+    "sha256": "e8e23348be995abaaee7af2a926b28b862c4c6fb1b5c0210e5323a3bf435fe43"
+  },
+  "code/02_harmonize_cohorts.py": {
+    "bytes": 28529,
+    "sha256": "e30add2e0f3ab75eb26a70d7de43ba1b8b68dcb3e6c0972814040883a4f3ce46"
+  },
+  "code/03_analysis_master.py": {
+    "bytes": 72430,
+    "sha256": "895a4c6d9fb25f8f043bbe37db451706cdcf325e312a01c93cbbd7f47b3eec96"
+  },
+  "code/03b_fine_gray.R": {
+    "bytes": 6497,
+    "sha256": "c11c29d736e541d23f689f0301912dcafef8a2ff545fef48325e1320d7905788"
+  },
+  "code/03c_competing_risk_master.R": {
+    "bytes": 40663,
+    "sha256": "ff8322e9019cc8ca1900d30fe6c849958efd9f1f498a9f418b59662bbf96e83d"
+  },
+  "code/03d_dual_engine_verify.py": {
+    "bytes": 43520,
+    "sha256": "bb99806bf6dba05a81ba391535a77199090d6d8870f1dfdf7470b4a1171ce050"
+  },
+  "code/04_generate_figures.py": {
+    "bytes": 39204,
+    "sha256": "26c182db8d4a1e46fbbdd23f97edac212cae8d5fb553b4383ddba8e29eb8bbeb"
+  },
+  "code/tnr_nogrid_mpl.py": {
+    "bytes": 1457,
+    "sha256": "80bc5d09e0b8fc24132f0c37ee48a22b65580d91ec23cf7a09fd206c304aa288"
+  },
+  "results/analysis_dataset.csv": {
+    "bytes": 541341,
+    "sha256": "34070f7bb14ba055f04a62f90022360faf6c7124ef60e7a855ca540c5484d5bb"
+  },
+  "results/bidirectional_oof.csv": {
+    "bytes": 44709,
+    "sha256": "1a0ccbc7374dba0b899f86d69df884cbb889b6de105f925048f082e67a834582"
+  },
+  "results/cohort_flow.json": {
+    "bytes": 2566,
+    "sha256": "6037470a4e0a0db9cc11345601561cd62a0389efe666aca4c314349f32c59c82"
+  },
+  "results/dual_engine_verification.json": {
+    "bytes": 6582,
+    "sha256": "c4c607445928f2387bce0499ceb2c329731ee4ba27d438b4bb4c8e9de1eb5005"
+  },
+  "results/fine_gray_oof_cif.csv": {
+    "bytes": 42799,
+    "sha256": "b3cfa65239eb7addd5da6c518c20bc9fb483f99d8bb2494c02cee4a39eb1b496"
+  },
+  "results/fine_gray_results.json": {
+    "bytes": 36694,
+    "sha256": "59b47e6974bbacb5bb79b3ef66fa2f0a7ac9d8341bf2a59350b0e93cdc9408a4"
+  },
+  "results/master_results.json": {
+    "bytes": 291921,
+    "sha256": "7ad029291e025a1197a5601d2b10189b03565731d06fda279cd00fd94d9d41e7"
+  },
+  "results/r_competing_risk_master.json": {
+    "bytes": 510999,
+    "sha256": "d58399fdfb2d1e3aa2bf33ef8c775ed63b86c7c6e86bcb10baf303f9f1e26f9c"
+  },
+  "results/stats_ledger.json": {
+    "bytes": 596038,
+    "sha256": "db6ee8e18b12978ff41039e3bee102eda85aa5af1c51785ba8b81fad0ff18875"
+  },
+  "results/trackA_iecv_oof_predictions.csv": {
+    "bytes": 117416,
+    "sha256": "ec7969fa1f120c540bf1ca681b8b9ebca23a2c456c7334925efe5d497c64e6a7"
+  }
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stage 1c - Master analysis engine for Study.
+"""Stage 1c - Master analysis engine for Article 14 (H03).
 
 Deterministic (seed 20261211) computation of every statistical result across the 7 trans-continental HCC cohorts:
   1. Descriptive cohort matrix, staging-collinearity audit, and 14-gene core coding-exon + TERTp landscape.

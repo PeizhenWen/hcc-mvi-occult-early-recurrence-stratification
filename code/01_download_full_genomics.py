@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stage 1a - Expanded real somatic genomics download for Study.
+"""Stage 1a - Expanded real somatic genomics download for Article 14 (H03).
 
 For each of the six cBioPortal HCC cohorts this script pulls (public REST API, no login):
   * the full molecular-profile and sample-list catalogue,
@@ -37,7 +37,7 @@ API = "https://www.cbioportal.org/api"
 
 def fetch(url: str, body: dict | list | None = None) -> object:
     data = json.dumps(body).encode() if body is not None else None
-    hdr = {"User-Agent": "Mozilla/5.0 (study-academic)", "Accept": "application/json"}
+    hdr = {"User-Agent": "Mozilla/5.0 (H03-academic)", "Accept": "application/json"}
     if data is not None:
         hdr["Content-Type"] = "application/json"
     for attempt in range(4):
@@ -119,7 +119,7 @@ def main() -> None:
         if p.is_file() and p.name not in ("DATA_MANIFEST.json", "SHA256SUMS.txt") and not p.name.startswith("."):
             h = hashlib.sha256(p.read_bytes()).hexdigest()
             files.append({"relative_path": str(p.relative_to(RAW)), "bytes": p.stat().st_size, "sha256": h})
-    (RAW / "DATA_MANIFEST.json").write_text(json.dumps({"topic_id": "study", "generated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    (RAW / "DATA_MANIFEST.json").write_text(json.dumps({"topic_id": "H03", "generated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                                                       "n_files": len(files), "files": files}, indent=1))
     (RAW / "SHA256SUMS.txt").write_text("".join(f"{f['sha256']}  {f['relative_path']}\n" for f in files))
     print("manifest files:", len(files))

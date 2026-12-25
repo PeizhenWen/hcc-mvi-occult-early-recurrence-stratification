@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Portable Matplotlib style helper enforcing Times New Roman fonts and clean white axes."""
+"""Portable Matplotlib style helper enforcing TrueType Times New Roman and grid-free white axes."""
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -37,25 +37,9 @@ def apply():
         def _no_ax_grid(self, visible=None, which="major", axis="both", **kwargs):
             return _orig_ax_grid(self, visible=False, which="both", axis="both")
 
-        def _no_axis_grid(self, visible=None, which="major", axis="both", **kwargs):
+        def _no_axis_grid(self, visible=None, which="major", **kwargs):
             return _orig_axis_grid(self, visible=False, which="both")
 
         Axes.grid = _no_ax_grid
         Axis.grid = _no_axis_grid
-
-        _orig_rc_update = matplotlib.rcParams.update
-
-        def _guarded_update(d=(), **kwargs):
-            merged = dict(d) if isinstance(d, dict) else dict(d)
-            merged.update(kwargs)
-            merged["axes.grid"] = False
-            merged["font.family"] = "serif"
-            merged["font.serif"] = ["Times New Roman", "Times", "STIXGeneral"]
-            merged["font.sans-serif"] = ["Times New Roman"]
-            merged["mathtext.fontset"] = "stix"
-            merged["pdf.fonttype"] = 42
-            merged["ps.fonttype"] = 42
-            return _orig_rc_update(merged)
-
-        matplotlib.rcParams.update = _guarded_update
         _PATCHED = True

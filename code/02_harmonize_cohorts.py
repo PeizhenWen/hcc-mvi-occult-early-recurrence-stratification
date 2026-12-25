@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stage 1b - Patient-level harmonisation of seven public HCC cohorts (Study, study).
+"""Stage 1b - Patient-level harmonisation of seven public HCC cohorts (Article 14, H03).
 
 Output: _WORK/03_results/analysis_dataset.csv (one row per patient, all 7 cohorts) and
         _WORK/03_results/cohort_flow.json (exclusions and denominators).
@@ -103,24 +103,33 @@ def main() -> None:
     cl.loc[t1[c[18]].isna(), "grade_high"] = np.nan
     cl["rec_status"] = rec
     cl["rfs_m"] = rfs_d / 30.4375
-    # Censoring-integrity audit: disease-free cases have no individual censoring date.
+    # Censoring-integrity quarantine:
+    # All 217 CLCA disease-free cases lack individual censoring/follow-up dates (RFS days = '/').
+    # NEVER code un-dated disease-free patients as confirmed 24-month negatives in `er24`!
+    # Only patients with direct observed timing evidence enter verified `er24`:
+    #   er24 = 1 if recurred <= 730 days (n=144); er24 = 0 if recurred > 730 days (n=25, proven recurrence-free at 24m).
+    # Administrative calendar bounds are quarantined in `er24_admin_*` strictly for supplementary fragility auditing.
     last_event = pd.Timestamp("2021-09-30")       # latest recurrence/death month recorded in Table 1a
     pess_cut = pd.Timestamp("2020-12-31")         # pessimistic alternative administrative cut-off
     fu_primary = (last_event - op).dt.days / 30.4375
     fu_pess = (pess_cut - op).dt.days / 30.4375
     cl["admin_fu_m"] = fu_primary
-    er = pd.Series(np.nan, index=cl.index)
-    er[(rec == 1) & (rfs_d <= 730)] = 1
-    er[(rec == 1) & (rfs_d > 730)] = 0
-    er[(rec == 0) & (fu_primary >= ER_MONTHS)] = 0
-    cl["er24"] = er
-    er_p = er.copy(); er_p[(rec == 0) & (fu_pess < ER_MONTHS)] = np.nan
-    cl["er24_pess"] = er_p
-    er_o = er.copy(); er_o[(rec == 0)] = 0
-    cl["er24_optim"] = er_o
+    cl["missing_censor_date"] = ((rec == 0) & rfs_d.isna()).astype(int)
+    er_verified = pd.Series(np.nan, index=cl.index)
+    er_verified[(rec == 1) & (rfs_d <= 730)] = 1.0
+    er_verified[(rec == 1) & (rfs_d > 730)] = 0.0
+    cl["er24"] = er_verified
+    er_admin = er_verified.copy()
+    er_admin[(rec == 0) & (fu_primary >= ER_MONTHS)] = 0.0
+    cl["er24_admin_primary"] = er_admin
+    er_p = er_admin.copy()
+    er_p[(rec == 0) & (fu_pess < ER_MONTHS)] = np.nan
+    cl["er24_admin_pess"] = er_p
+    er_o = er_verified.copy()
+    er_o[(rec == 0)] = 0.0
+    cl["er24_admin_optim"] = er_o
     cl["vi_definition"] = "histologic_M0_M2"
-    # Disease-free patients have no individual censoring date; a non-event label uses the administrative cutoff.
-    cl["admin_non_event"] = ((rec == 0) & (er == 0)).astype(float)
+    cl["admin_non_event"] = ((rec == 0) & (er_admin == 0)).astype(float)
     smp = rd(RAW / "primary/hcc_clca_2024_clinical_sample.tsv").set_index("patientId")
     for col, src in [("chromothripsis", "NUMBER_OF_CHROMOTHRPSIS"), ("ecdna", "NUMBER_OF_EXTRACHROMOSOMAL_DNA"),
                      ("chromoplexy", "NUMBER_OF_CHOROMOPLEXY"), ("kataegis", "NUMBER_OF_KATAEGIS"),
@@ -129,19 +138,20 @@ def main() -> None:
     mut = rd(GEN / "hcc_clca_2024_expanded_mutations.tsv")
     gm = gene_matrix(mut, cl["patient"].tolist())
     cl = cl.join(gm, on="patient"); cl["sequenced"] = 1
-    cl["cohort"] = "CLCA"; cl["track"] = "A"; cl["region"] = "East Asia"; cl["platform"] = "WGS"
+    cl["cohort"] = "CLCA"; cl["track"] = "A_CrossSectional_MVI"; cl["region"] = "East Asia"; cl["platform"] = "WGS"
     cl["tert_covered"] = 1
     flow["CLCA"] = {"n": len(cl), "mvi_known": int(cl["vi"].notna().sum()), "m0": int((cl["mvi_grade"] == "M0").sum()),
                     "m1": int((cl["mvi_grade"] == "M1").sum()), "m2": int((cl["mvi_grade"] == "M2").sum()),
                     "rec_status_known": int(rec.notna().sum()), "recurred": int((rec == 1).sum()),
                     "disease_free_no_censor_date": int(((rec == 0) & rfs_d.isna()).sum()),
                     "recurred_le24": int(((rec == 1) & (rfs_d <= 730)).sum()), "recurred_gt24": int(((rec == 1) & (rfs_d > 730)).sum()),
-                    "er24_determinable_primary": int(er.notna().sum()), "er24_events_primary": int((er == 1).sum()),
+                    "er24_verified_timing_only": int(er_verified.notna().sum()),
+                    "er24_admin_primary_audit_only": int(er_admin.notna().sum()), "er24_events_primary": int((er_verified == 1).sum()),
                     "er24_determinable_pessimistic": int(er_p.notna().sum()), "er24_determinable_optimistic": int(er_o.notna().sum()),
                     "op_date_min": str(op.min().date()), "op_date_max": str(op.max().date()),
                     "disease_free_min_admin_fu_m": float(round(fu_primary[rec == 0].min(), 1)),
                     "disease_free_n_admin_fu_ge24_pess": int(((rec == 0) & (fu_pess >= 24)).sum()),
-                    "admin_non_events_primary": int(((rec == 0) & (er == 0)).sum()),
+                    "admin_non_events_primary": int(((rec == 0) & (er_admin == 0)).sum()),
                     "hbv_negative": int((cl["hbv"] == 0).sum())}
     frames.append(cl)
 
@@ -214,6 +224,15 @@ def main() -> None:
     tc["os_m"] = num(pc["OS_MONTHS"]); tc["os_status"] = pc["OS_STATUS"].map({"1:DECEASED": 1, "0:LIVING": 0})
     tc["ancestry"] = pc["GENETIC_ANCESTRY_LABEL"]
     tc["fga"] = num(tc["patient"].map(ps.drop_duplicates("patientId").set_index("patientId")["FRACTION_GENOME_ALTERED"]))
+    tc["tcga_icd_o_3"] = tc["patient"].map(lg["ICD_O_3_HISTOLOGY"])
+    tc["tcga_hist_dx"] = tc["patient"].map(lg["HISTOLOGICAL_DIAGNOSIS"])
+    tc["tcga_surg_proc"] = tc["patient"].map(lg["DEFINITIVE_SURGICAL_PROCEDURE"])
+    tc["tcga_mixed_histology"] = (
+        (tc["tcga_icd_o_3"] == "8180/3")
+        | tc["tcga_hist_dx"].fillna("").str.contains("Mixed", case=False)
+    ).astype(int)
+    tc["tcga_transplant"] = tc["tcga_surg_proc"].fillna("").str.contains("Transplant", case=False).astype(int)
+    tc["tcga_pure_hcc_resection"] = ((tc["tcga_mixed_histology"] == 0) & (tc["tcga_transplant"] == 0)).astype(int)
     tc["er24"] = er24_from_time(tc["rfs_m"], tc["rec_status"])
     n_all = len(tc)
     tc = tc[tc["oncotree"] == "HCC"].copy()
@@ -386,6 +405,16 @@ def main() -> None:
         "unaligned_excluded": int(unaligned_death.sum()),
         "unaligned_by_cohort": {k: int(v) for k, v in df.loc[unaligned_death].groupby("cohort").size().items()},
     }
+    # Hard censoring-integrity assertions
+    assert ((df["cohort"] == "CLCA") & (df["rec_status"] == 0) & df["er24"].notna()).sum() == 0, \
+        "HARD ASSERTION FAILED: CLCA un-dated disease-free controls coded as confirmed er24 negatives!"
+    dated_neg = df[df["cohort"].isin(["CHCC-HBV", "TCGA-LIHC", "AMC-Korea"]) & (df["er24"] == 0)]
+    assert (dated_neg["rfs_m"] >= ER_MONTHS).all(), \
+        "HARD ASSERTION FAILED: known_negative without followup >= 24m!"
+    clca_neg = df[(df["cohort"] == "CLCA") & (df["er24"] == 0)]
+    assert ((clca_neg["rec_status"] == 1) & (clca_neg["rfs_m"] > 730 / 30.4375)).all(), \
+        "HARD ASSERTION FAILED: CLCA verified negative not a confirmed >24m late recurrence!"
+
     df.to_csv(RES / "analysis_dataset.csv", index=False)
     flow["total_patients"] = int(len(df))
     flow["total_cbioportal_six"] = int(sum(flow[k]["n"] for k in ["CLCA", "AMC-Korea", "INSERM-France", "MERiC-Basel", "MSK-HCC"]) + flow["TCGA-LIHC"]["n_cbioportal"])
